@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}500 - Server Error{% endblock %}
+
+{% block content %}
+<div class="error-page">
+    <h1 class="error-code">500</h1>
+    <h2 class="error-message">Internal Server Error</h2>
+    <p class="error-description">
+        Oops! Something went wrong on our end. We're working to fix it!
+    </p>
+    <a href="/" class="btn btn-primary">Back to Home</a>
+</div>
+{% endblock %}

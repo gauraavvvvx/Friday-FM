@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}Friday FM - Listen to Latest Episodes{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <h2 class="hero-title">🎙️ Friday FM Radio</h2>
+    <p class="hero-description">
+        Tune in to hear shout-outs from your colleagues!
+        Every week, we celebrate the amazing people who make our workplace special.
+    </p>
+    <div class="call-to-record">
+        <p class="call-instructions">
+            📞 <strong>Record your shout-out:</strong>
+        </p>
+        <p class="phone-number">
+            <a href="tel:{{ plivo_number }}">{{ plivo_number }}</a>
+        </p>
+    </div>
+</div>
+
+{% if episodes %}
+<section class="episodes-section">
+    <h3 class="section-title">📻 Latest Episodes</h3>
+
+    <div class="episodes-grid">
+        {% for episode in episodes %}
+        <article class="episode-card" data-episode-id="{{ episode.id }}">
+            <div class="episode-header">
+                <h4 class="episode-title">{{ episode.title }}</h4>
+                <span class="episode-date">{{ episode.date }}</span>
+            </div>
+
+            <div class="episode-callers">
+                {% for shoutout_id in episode.shoutout_ids %}
+                    {% set shoutout = shoutouts.get(shoutout_id) %}
+                    {% if shoutout %}
+                    <span class="caller-name">👤 {{ shoutout.caller_name or 'Anonymous' }}</span>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <div class="episode-meta">
+                <span class="episode-duration">
+                    ⏱️ {{ (episode.duration_seconds // 60) }}:{{ '%02d' % (episode.duration_seconds % 60) }}
+                </span>
+                <span class="episode-shoutouts">
+                    💬 {{ episode.shoutout_ids|length }} shout-outs
+                </span>
+            </div>
+
+            <div class="episode-actions">
+                <button class="btn btn-play"
+                        onclick="loadEpisode('{{ episode.filepath }}', '{{ episode.title }}', '{{ episode.id }}')">
+                    ▶️ Play Episode
+                </button>
+                <button class="btn btn-transcript"
+                        onclick="toggleTranscript('{{ episode.id }}')">
+                    📄 Show Notes
+                </button>
+            </div>
+
+            <div class="episode-transcript" id="transcript-{{ episode.id }}" style="display: none;">
+                <h5>Episode Transcript</h5>
+                <pre class="transcript-content">{{ episode.transcript }}</pre>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% else %}
+<section class="no-episodes">
+    <div class="empty-state">
+        <p class="empty-icon">📭</p>
+        <h3>No Episodes Yet</h3>
+        <p>Check back soon for the first episode of Friday FM!</p>
+        <p class="call-to-action">
+            Want to be featured? Call <strong>{{ plivo_number or '(555) 123-4567' }}</strong>
+            and leave a shout-out!
+        </p>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block player %}
+<div class="audio-player" id="audioPlayer" style="display: none;">
+    <div class="player-container">
+        <div class="player-info">
+            <h4 class="player-title" id="playerTitle">No episode loaded</h4>
+        </div>
+
+        <div class="player-controls">
+            <button class="player-btn" id="playPauseBtn" onclick="togglePlayPause()">
+                <span id="playPauseIcon">▶️</span>
+            </button>
+
+            <div class="player-progress">
+                <input type="range"
+                       id="progressBar"
+                       min="0"
+                       max="100"
+                       value="0"
+                       class="progress-bar"
+                       oninput="seekAudio(this.value)">
+                <div class="player-time">
+                    <span id="currentTime">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+            </div>
+
+            <div class="player-volume">
+                <button class="volume-btn" onclick="toggleMute()">
+                    <span id="volumeIcon">🔊</span>
+                </button>
+                <input type="range"
+                       id="volumeControl"
+                       min="0"
+                       max="100"
+                       value="70"
+                       class="volume-slider"
+                       oninput="setVolume(this.value)">
+            </div>
+        </div>
+
+        <audio id="audioElement" preload="metadata"></audio>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Episode management
+let currentEpisodeId = null;
+
+function toggleTranscript(episodeId) {
+    const transcriptEl = document.getElementById(`transcript-${episodeId}`);
+    if (transcriptEl.style.display === 'none') {
+        transcriptEl.style.display = 'block';
+        event.target.textContent = '📄 Hide Notes';
+    } else {
+        transcriptEl.style.display = 'none';
+        event.target.textContent = '📄 Show Notes';
+    }
+}
+
+// Store current playback position
+window.addEventListener('beforeunload', () => {
+    if (currentEpisodeId) {
+        const audio = document.getElementById('audioElement');
+        localStorage.setItem(`episode_${currentEpisodeId}_position`, audio.currentTime);
+    }
+});
+
+// Restore playback position
+function restorePlaybackPosition(episodeId) {
+    const savedPosition = localStorage.getItem(`episode_${episodeId}_position`);
+    if (savedPosition) {
+        const audio = document.getElementById('audioElement');
+        audio.currentTime = parseFloat(savedPosition);
+    }
+}
+</script>
+{% endblock %}

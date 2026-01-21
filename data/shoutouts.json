@@ -1,0 +1,68 @@
+[
+  {
+    "id": "f6e94e20-acc2-4a2f-afd0-ccb871d22684",
+    "caller": "918296090056",
+    "filepath": "/Users/gaurav.biswas/friday-shoutout-radio/recordings/rec_787318cc-9fdd-4ce3-a3d2-fcf4f12bbe1d.mp3",
+    "status": "unprocessed",
+    "created_at": "2026-01-20T20:26:12.886929Z",
+    "transcription": null,
+    "rejected_reason": null
+  },
+  {
+    "id": "b20978d3-02e9-4499-94ca-cf10bfd36bca",
+    "caller": "918296090056",
+    "filepath": "/Users/gaurav.biswas/friday-shoutout-radio/recordings/rec_ac22b687-c1ba-4f75-844d-e90c35f279d1.mp3",
+    "status": "unprocessed",
+    "created_at": "2026-01-20T20:34:23.033626Z",
+    "transcription": null,
+    "rejected_reason": null
+  },
+  {
+    "id": "dc46c1d7-b5ac-4b6d-8d39-056f9526d2d2",
+    "caller": "918296090056",
+    "filepath": "/Users/gaurav.biswas/friday-shoutout-radio/recordings/rec_e66e3963-2358-4a59-ba5b-2f474e04c823.mp3",
+    "status": "unprocessed",
+    "created_at": "2026-01-20T20:39:16.678318Z",
+    "transcription": null,
+    "rejected_reason": null
+  },
+  {
+    "id": "64930d3f-03d7-406a-a7e3-035f1fbeb8d0",
+    "caller": "918296090056",
+    "filepath": "/Users/gaurav.biswas/friday-shoutout-radio/recordings/rec_1cd7bae5-0199-4542-b55a-c44ec277a16c.mp3",
+    "status": "unprocessed",
+    "created_at": "2026-01-20T20:44:42.848811Z",
+    "transcription": null,
+    "rejected_reason": null
+  },
+  {
+    "id": "5f99661e-1e92-4fff-b04c-d146f8c420ef",
+    "caller": "918296090056",
+    "caller_name": "Anonymous",
+    "filepath": "/Users/gaurav.biswas/friday-shoutout-radio/recordings/rec_a14676ef-b3ec-4d89-8520-72d1bb1c49e1.mp3",
+    "status": "unprocessed",
+    "created_at": "2026-01-20T20:50:41.793734Z",
+    "transcription": null,
+    "rejected_reason": null
+  },
+  {
+    "id": "a36da148-6681-4f47-833d-46e7db6c5525",
+    "caller": "918296090056",
+    "caller_name": "Anonymous",
+    "filepath": "/Users/gaurav.biswas/friday-shoutout-radio/recordings/rec_ef5ee421-f3b3-4223-9fe1-989e6f2d1d2c.mp3",
+    "status": "unprocessed",
+    "created_at": "2026-01-21T06:39:33.716616Z",
+    "transcription": null,
+    "rejected_reason": null
+  },
+  {
+    "id": "619f7fc1-52eb-400f-93a6-108e36396867",
+    "caller": "918296090056",
+    "caller_name": "Anonymous",
+    "filepath": "/Users/gaurav.biswas/friday-shoutout-radio/recordings/rec_047dc4f2-404d-4e95-87a2-a549ecc8ca8b.mp3",
+    "status": "unprocessed",
+    "created_at": "2026-01-21T06:41:09.430438Z",
+    "transcription": null,
+    "rejected_reason": null
+  }
+]
